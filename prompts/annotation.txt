@@ -119,3 +119,37 @@ If multiple relevant expressions occur, annotate each separately.
 If no relevant expression exists, return an empty annotations list.
 
 Preserve the exact wording of every extracted phrase. Do not infer the writer's native language or proficiency. Do not assume that topic framing is a grammatical error.
+
+## 8. Critical annotation constraints
+
+Apply the following constraints before returning annotations:
+
+1. A prepositional phrase must contain a preposition or a recognized complex prepositional marker. Ordinary noun phrases cannot be classified as PP.
+
+2. Do not classify an expression as TOPIC merely because it mentions a person, group, object, or issue.
+
+3. A TOPIC frame must establish the domain or subject matter of an entire proposition, rather than simply identifying a participant, recipient, beneficiary, or object of an action.
+
+4. Distinguish these examples carefully:
+
+"For students, education is especially important."
+- "For students": TOPIC, ENTITY_DOMAIN, SENTENCE_INITIAL, FRAME, PP.
+
+"Education provides many benefits for students."
+- "for students" identifies beneficiaries, not an independent topic frame. Do not annotate it as TOPIC.
+
+"We need to consider this problem."
+- No prepositional topic frame.
+
+"Regarding this problem, we need another solution."
+- "Regarding this problem": TOPIC, ABOUTNESS, SENTENCE_INITIAL, FRAME, PP.
+
+5. SENTENCE_INITIAL means that no substantive clause precedes the expression. CLAUSE_INITIAL requires an earlier substantive clause in the same sentence.
+
+6. For non-initial expressions, annotate only plausible topic-related constructions. Ignore ordinary temporal, spatial, purpose, manner, and beneficiary phrases.
+
+7. Some inputs may be incomplete sentence fragments due to automatic sentence segmentation. Do not invent a proposition or topic-comment relationship that is not supported by the available text.
+
+8. If an expression is genuinely ambiguous, use UNCERTAIN rather than forcing a TOPIC classification.
+
+9. Prefer precise annotations over excessive annotations. An empty annotations list is appropriate when no qualifying expression exists.

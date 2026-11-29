@@ -21,3 +21,4 @@ models/
 # System files
 .DS_Store
 .ipynb_checkpoints/
+.venv-gpu/
