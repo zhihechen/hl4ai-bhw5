@@ -1,0 +1,23 @@
+# Datasets and annotations
+data/
+results/
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Model weights and checkpoints
+checkpoints/
+models/
+*.safetensors
+
+# Credentials
+.env
+.env.*
+*.pem
+
+# System files
+.DS_Store
+.ipynb_checkpoints/
