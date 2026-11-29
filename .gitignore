@@ -22,3 +22,30 @@ models/
 .DS_Store
 .ipynb_checkpoints/
 .venv-gpu/
+
+# Python environments
+.venv/
+.venv-gpu/
+__pycache__/
+*.pyc
+
+# Credentials
+.env
+.env.*
+kaggle.json
+
+# Corpus and derived sentence-level data
+data/
+*.jsonl
+
+# Large model artifacts
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+models/
+
+# Logs and caches
+*.log
+.cache/

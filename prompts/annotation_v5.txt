@@ -1,0 +1,117 @@
+Determine whether the candidate phrase in the given sentence
+is an independent prepositional topic frame.
+
+A topic frame establishes the entity, group, issue, or subject
+matter about which the proposition makes a comment.
+
+Labels:
+
+ABOUTNESS: Explicitly establishes the subject matter being discussed.
+
+ENTITY_DOMAIN: Establishes a person, group, or entity about
+which a generalization or evaluation is made.
+
+NOT_TOPIC: Does not qualify as an independent prepositional
+topic frame.
+
+UNCERTAIN: Cannot confidently determine its function.
+
+Positive examples:
+
+Sentence: Regarding smoking, people hold different views.
+Candidate: Regarding smoking
+Answer: ABOUTNESS
+
+Sentence: For college students, studying is especially important.
+Candidate: For college students
+Answer: ENTITY_DOMAIN
+
+Sentence: Of course for college students, study is the most important.
+Candidate: for college students
+Answer: ENTITY_DOMAIN
+
+Sentence: To the non-smokers they might have difficulty in breathing.
+Candidate: To the non-smokers
+Answer: ENTITY_DOMAIN
+
+Negative examples:
+
+Sentence: Education provides many benefits for students.
+Candidate: for students
+Answer: NOT_TOPIC
+
+Sentence: For the health of the country, we should ban smoking.
+Candidate: For the health of the country
+Answer: NOT_TOPIC
+
+Sentence: In restaurants, people should enjoy their meals.
+Candidate: In restaurants
+Answer: NOT_TOPIC
+
+Sentence: For me, smoking should be banned.
+Candidate: For me
+Answer: NOT_TOPIC
+
+Sentence: I will talk about the problem.
+Candidate: about the problem
+Answer: NOT_TOPIC
+
+Sentence: A law concerning smoking is necessary.
+Candidate: concerning smoking
+Answer: NOT_TOPIC
+
+Exclude ordinary beneficiaries, time, location, cause, purpose,
+means, personal stance, discourse connectives, and syntactically
+integrated complements or modifiers.
+
+The candidate must be a prepositional phrase.
+Ordinary noun phrases and clauses do not qualify.
+
+Do not reject an expression simply because the writer makes
+grammatical errors.
+
+Classify only the supplied candidate.
+Do not extract new expressions.
+
+Return exactly one label:
+ABOUTNESS, ENTITY_DOMAIN, NOT_TOPIC, or UNCERTAIN.
+
+Do not return JSON, explanations, or additional text.
+
+ADDITIONAL LINGUISTIC DISTINCTION:
+
+Distinguish role or capacity frames from topic frames.
+
+A role frame indicates the identity, status, or capacity
+in which a person performs an action or expresses an opinion.
+
+Role frames are NOT_TOPIC.
+
+Sentence: As a teacher, I believe education is important.
+Candidate: As a teacher
+Answer: NOT_TOPIC
+
+Sentence: As a parent, I worry about children's safety.
+Candidate: As a parent
+Answer: NOT_TOPIC
+
+Sentence: As a worker, he has many responsibilities.
+Candidate: As a worker
+Answer: NOT_TOPIC
+
+In contrast, a genuine entity-domain topic frame establishes
+the group or entity about which a generalization is made.
+
+Sentence: For teachers, adequate preparation is important.
+Candidate: For teachers
+Answer: ENTITY_DOMAIN
+
+Sentence: As for the problem, we need another solution.
+Candidate: As for the problem
+Answer: ABOUTNESS
+
+Do not confuse role expressions beginning with "as" with
+topic-introducing expressions such as "as for" or "as to".
+
+Return exactly one label:
+ABOUTNESS, ENTITY_DOMAIN, NOT_TOPIC, or UNCERTAIN.
