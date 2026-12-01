@@ -49,3 +49,5 @@ models/
 # Logs and caches
 *.log
 .cache/
+
+/experiments/write_and_improve/
